@@ -246,13 +246,14 @@ main { max-width: 1080px; margin: 0 auto; padding: 0 1rem; }
   position: sticky;
   top: .5rem;
   z-index: 5;
-  margin: 1.25rem 0;
+  margin: 1.25rem 0 0;
+  box-shadow: 0 6px 18px rgba(20, 35, 60, .12);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: .75rem;
 }
-.btn-toggle, .chip, .btn, .option {
+.btn-toggle, .chip, .btn {
   font: inherit;
   font-weight: 800;
   cursor: pointer;
@@ -336,26 +337,6 @@ main { max-width: 1080px; margin: 0 auto; padding: 0 1rem; }
 .private { color: var(--muted); font-style: italic; }
 
 /* ---------- Juego ---------- */
-.game { text-align: center; padding: 2rem 1.5rem; }
-.game-progress { margin: 0; color: var(--muted); font-weight: 700; }
-.game-sentence {
-  font-family: "Baloo 2", sans-serif;
-  font-size: clamp(1.3rem, 3vw, 1.8rem);
-  font-weight: 700;
-  margin: .75rem auto 1.25rem;
-  max-width: 34ch;
-}
-.game-options { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
-.option {
-  padding: .5rem 1rem;
-  border: 2px solid var(--c);
-  color: var(--c);
-  background: #fff;
-}
-.option:disabled { cursor: default; opacity: .5; }
-.option.correct { background: var(--present); border-color: var(--present); color: #fff; opacity: 1; }
-.option.wrong { background: var(--coral); border-color: var(--coral); color: #fff; opacity: 1; }
-.game-feedback { min-height: 1.6em; font-weight: 800; margin: 1rem 0 .5rem; }
 
 /* ---------- Conclusión y pie ---------- */
 .learned { background: #effaf6; border-color: #c4ecdf; box-shadow: 0 6px 0 #c4ecdf; }
@@ -386,7 +367,10 @@ main { max-width: 1080px; margin: 0 auto; padding: 0 1rem; }
   .hero-inner { grid-template-columns: 1fr; }
   .audio-card { grid-column: 1; grid-row: auto; transform: none; }
   .about-grid { grid-template-columns: 1fr; }
-  .toolbar { position: static; }
+  .toolbar { top: 0; border-radius: 0 0 14px 14px; padding: .6rem .75rem; gap: .5rem; }
+  .toolbar .hint { display: none; }
+  .toolbar .legend { flex-wrap: nowrap; overflow-x: auto; width: 100%; padding-bottom: 2px; }
+  .toolbar .chip { white-space: nowrap; }
   .card { padding: 1.15rem; }
   .activity-head h3 { font-size: 1.3rem; }
 }
